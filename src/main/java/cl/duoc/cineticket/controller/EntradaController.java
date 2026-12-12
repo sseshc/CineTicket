@@ -1,5 +1,7 @@
 package cl.duoc.cineticket.controller;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TextField;
@@ -8,6 +10,8 @@ import cl.duoc.cineticket.model.Entrada;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
+
 public class EntradaController {
     @FXML
     private TextField txtBuscar;
@@ -25,8 +29,8 @@ public class EntradaController {
     private TableColumn<Entrada, String> colEstado;
     @FXML
     private TableColumn<Entrada, Number> colPrecio;
-    private EntradaDAO entradaDAO = new EntradaDAO();
-    private ObservableList<Entrada> listaEntradas =
+    private final EntradaDAO entradaDAO = new EntradaDAO();
+    private final ObservableList<Entrada> listaEntradas =
             FXCollections.observableArrayList();
     @FXML
     public void initialize() {
@@ -58,5 +62,20 @@ public class EntradaController {
     public void mostrarTodas() {
         txtBuscar.clear();
         cargarEntradas();
+    }
+    @FXML
+    public void abrirFormulario() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/cl/duoc/cineticket/agregar-entrada.fxml")
+            );
+            Stage stage = new Stage();
+            stage.setTitle("Registrar entrada");
+            stage.setScene(new Scene(loader.load()));
+            stage.showAndWait();
+            cargarEntradas();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

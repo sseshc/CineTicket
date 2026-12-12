@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" alignment="CENTER"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.cineticket.controller.AgregarEntradaController"
+      prefWidth="650" prefHeight="750">
+
+    <Label text="REGISTRAR ENTRADA"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="txtCodigo" promptText="Código (NOR-001, 3D-001, VIP-001)"/>
+    <ComboBox fx:id="cmbTipo" promptText="Tipo de entrada"/>
+
+    <TextField fx:id="txtPelicula" promptText="Película"/>
+    <DatePicker fx:id="dpFecha"/>
+    <TextField fx:id="txtHorario" promptText="Horario"/>
+    <TextField fx:id="txtAsiento" promptText="Número de asiento"/>
+
+    <TextField fx:id="txtRut" promptText="RUT del cliente"/>
+    <TextField fx:id="txtNombre" promptText="Nombre del cliente"/>
+    <TextField fx:id="txtCorreo" promptText="Correo del cliente"/>
+
+    <TextField fx:id="txtSector" promptText="Sector (entrada normal)"/>
+    <TextField fx:id="txtFila" promptText="Fila (entrada normal)"/>
+
+    <TextField fx:id="txtProyeccion" promptText="Tipo de proyección (3D)"/>
+    <CheckBox fx:id="chkLentes" text="Incluye lentes 3D"/>
+
+    <TextField fx:id="txtCategoria" promptText="Categoría del asiento (VIP)"/>
+    <TextField fx:id="txtBeneficio" promptText="Beneficio incluido (VIP)"/>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Guardar" onAction="#guardarEntrada"/>
+        <Button text="Cancelar" onAction="#cancelar"/>
+    </HBox>
+
+</VBox>

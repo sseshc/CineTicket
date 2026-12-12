@@ -35,7 +35,7 @@
     </TableView>
 
     <HBox spacing="15" alignment="CENTER">
-        <Button text="Registrar entrada"/>
+        <Button text="Registrar entrada" onAction="#abrirFormulario"/>
         <Button text="Editar entrada"/>
         <Button text="Eliminar entrada"/>
     </HBox>

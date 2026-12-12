@@ -35,7 +35,7 @@ public class EntradaVIP extends Entrada implements Calculador {
     }
     @Override
     public double calcularPrecio() {
-        return getPrecio() + 10000;
+        return 10000;
     }
     @Override
     public String getTipo() {

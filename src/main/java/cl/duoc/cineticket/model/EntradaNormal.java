@@ -38,7 +38,7 @@ public class EntradaNormal extends Entrada implements Calculador {
     }
     @Override
     public double calcularPrecio() {
-        return getPrecio() + 6500;
+        return  6500;
     }
     @Override
     public String getTipo() {
