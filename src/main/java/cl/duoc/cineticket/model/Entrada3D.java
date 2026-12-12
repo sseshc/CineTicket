@@ -30,7 +30,7 @@ public class Entrada3D extends Entrada implements Calculador {
     }
     @Override
     public double calcularPrecio() {
-        return getPrecio() + 6500;
+        return getPrecio() + 7500;
     }
     @Override
     public String getTipo() {

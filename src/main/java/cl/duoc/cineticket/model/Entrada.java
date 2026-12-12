@@ -1,7 +1,7 @@
 package cl.duoc.cineticket.model;
 
 import java.time.LocalDate;
-public abstract class Entrada  {
+public abstract class Entrada implements Calculador {
     private String codigo;
     private String pelicula;
     private LocalDate fecha;
@@ -100,10 +100,14 @@ public abstract class Entrada  {
         } else {
             throw new IllegalArgumentException("No se puede realizar ese cambio de estado.");
         }
+
     }
 
     public double getPrecio() {
         return precio;
+    }
+    public double getPrecioCalculado() {
+        return calcularPrecio();
     }
 
     public void setPrecio(double precio) {
@@ -114,6 +118,9 @@ public abstract class Entrada  {
     }
     public Cliente getCliente() {
         return cliente;
+    }
+    public String getNombreCliente() {
+        return cliente.getNombre();
     }
 
     public void setCliente(Cliente cliente) {
@@ -146,4 +153,5 @@ public abstract class Entrada  {
         return null;
     }
     public abstract String getTipo();
+
 }

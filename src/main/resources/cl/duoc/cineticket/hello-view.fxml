@@ -5,6 +5,7 @@
 
 <VBox spacing="15" alignment="CENTER"
       xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.cineticket.controller.EntradaController"
       prefWidth="900" prefHeight="600">
 
     <Label text="CINETICKET"
@@ -18,8 +19,8 @@
                    promptText="Buscar por código o cliente"
                    prefWidth="300"/>
 
-        <Button text="Buscar"/>
-        <Button text="Mostrar todas"/>
+        <Button text="Buscar" onAction="#buscarEntrada"/>
+        <Button text="Mostrar todas" onAction="#mostrarTodas"/>
     </HBox>
 
     <TableView fx:id="tablaEntradas" prefWidth="850" prefHeight="350">
