@@ -12,6 +12,7 @@ public class HelloApplication extends Application {
                 HelloApplication.class.getResource("hello-view.fxml")
         );
         Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+        scene.getStylesheets().add(getClass().getResource("/cl/duoc/cineticket/styles.css").toExternalForm());
         stage.setTitle("CineTicket - Sistema de Entradas");
         stage.setScene(scene);
         stage.show();

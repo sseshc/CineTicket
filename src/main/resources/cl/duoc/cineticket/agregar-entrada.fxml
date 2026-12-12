@@ -1,22 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <VBox spacing="12" alignment="CENTER"
+      stylesheets="@styles.css"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="cl.duoc.cineticket.controller.AgregarEntradaController"
       prefWidth="650" prefHeight="750">
+
+    <padding>
+        <Insets top="20" right="40" bottom="20" left="40"/>
+    </padding>
 
     <Label fx:id="lblTitulo"
            text="REGISTRAR ENTRADA"
            style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
 
     <TextField fx:id="txtCodigo" promptText="Código (NOR-001, 3D-001, VIP-001)"/>
-    <ComboBox fx:id="cmbTipo" promptText="Tipo de entrada"/>
+    <ComboBox fx:id="cmbTipo" promptText="Tipo de entrada" maxWidth="Infinity"/>
 
     <TextField fx:id="txtPelicula" promptText="Película"/>
-    <DatePicker fx:id="dpFecha"/>
+    <DatePicker fx:id="dpFecha" maxWidth="Infinity"/>
     <TextField fx:id="txtHorario" promptText="Horario"/>
     <TextField fx:id="txtAsiento" promptText="Número de asiento"/>
 
