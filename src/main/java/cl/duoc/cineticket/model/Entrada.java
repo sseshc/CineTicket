@@ -23,6 +23,17 @@ public abstract class Entrada  {
         setPrecio(precio);
         setCliente(cliente);
         this.estado = "DISPONIBLE";
+        if (estado == null) {
+            throw new IllegalArgumentException("El estado no puede estar vacío.");
+        }
+        if (estado.equals("VENDIDA")) {
+            setEstado("VENDIDA");
+        } else if (estado.equals("UTILIZADA")) {
+            setEstado("VENDIDA");
+            setEstado("UTILIZADA");
+        } else if (!estado.equals("DISPONIBLE")) {
+            throw new IllegalArgumentException("El estado no es válido.");
+        }
     }
 
     public String getCodigo() {
@@ -111,4 +122,28 @@ public abstract class Entrada  {
         }
         this.cliente = cliente;
     }
+    public String getSector() {
+        return null;
+    }
+
+    public String getFila() {
+        return null;
+    }
+
+    public String getTipoProyeccion() {
+        return null;
+    }
+
+    public boolean isLentesIncluidos() {
+        return false;
+    }
+
+    public String getCategoriaAsiento() {
+        return null;
+    }
+
+    public String getBeneficioIncluido() {
+        return null;
+    }
+    public abstract String getTipo();
 }

@@ -11,7 +11,7 @@ public class EntradaVIP extends Entrada implements Calculador {
         setCategoriaAsiento(categoriaAsiento);
         setBeneficioIncluido(beneficioIncluido);
     }
-
+    @Override
     public String getCategoriaAsiento() {
         return categoriaAsiento;
     }
@@ -22,7 +22,7 @@ public class EntradaVIP extends Entrada implements Calculador {
         }
         this.categoriaAsiento = categoriaAsiento;
     }
-
+    @Override
     public String getBeneficioIncluido() {
         return beneficioIncluido;
     }
@@ -36,5 +36,9 @@ public class EntradaVIP extends Entrada implements Calculador {
     @Override
     public double calcularPrecio() {
         return getPrecio() + 10000;
+    }
+    @Override
+    public String getTipo() {
+        return "VIP";
     }
 }

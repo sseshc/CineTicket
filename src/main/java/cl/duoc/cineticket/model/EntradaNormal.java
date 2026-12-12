@@ -11,9 +11,12 @@ public class EntradaNormal extends Entrada implements Calculador {
         setFila(fila);
     }
 
+    @Override
     public String getSector() {
         return sector;
     }
+
+
 
     public void setSector(String sector) {
         if (sector == null || sector.trim().isEmpty()) {
@@ -22,6 +25,7 @@ public class EntradaNormal extends Entrada implements Calculador {
         this.sector = sector;
     }
 
+    @Override
     public String getFila() {
         return fila;
     }
@@ -35,5 +39,9 @@ public class EntradaNormal extends Entrada implements Calculador {
     @Override
     public double calcularPrecio() {
         return getPrecio();
+    }
+    @Override
+    public String getTipo() {
+        return "NORMAL";
     }
 }

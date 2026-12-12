@@ -9,7 +9,7 @@ public class Entrada3D extends Entrada implements Calculador {
         setTipoProyeccion(tipoProyeccion);
         setLentesIncluidos(lentesIncluidos);
     }
-
+    @Override
     public String getTipoProyeccion() {
         return tipoProyeccion;
     }
@@ -20,7 +20,7 @@ public class Entrada3D extends Entrada implements Calculador {
         }
         this.tipoProyeccion = tipoProyeccion;
     }
-
+    @Override
     public boolean isLentesIncluidos() {
         return lentesIncluidos;
     }
@@ -31,5 +31,9 @@ public class Entrada3D extends Entrada implements Calculador {
     @Override
     public double calcularPrecio() {
         return getPrecio() + 6500;
+    }
+    @Override
+    public String getTipo() {
+        return "3D";
     }
 }
