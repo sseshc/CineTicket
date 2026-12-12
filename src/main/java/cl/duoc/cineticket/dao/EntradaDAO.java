@@ -1,11 +1,9 @@
 package cl.duoc.cineticket.dao;
 
 import cl.duoc.cineticket.model.*;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-
 import java.sql.ResultSet;
 import java.time.LocalDate;
 import java.util.ArrayList;
