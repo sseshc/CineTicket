@@ -11,6 +11,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
 public class EntradaController {
     @FXML
@@ -42,6 +44,9 @@ public class EntradaController {
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precioCalculado"));
         tablaEntradas.setItems(listaEntradas);
         cargarEntradas();
+        txtBuscar.textProperty().addListener((observable, anterior, nuevo) -> {
+            buscarEntrada();
+        });
     }
     public void cargarEntradas() {
         listaEntradas.clear();
@@ -53,10 +58,7 @@ public class EntradaController {
         if (texto.isEmpty()) {
             cargarEntradas();
         } else {
-            Entrada entrada = entradaDAO.buscarEntrada(texto);
-            if (entrada != null) {
-                listaEntradas.add(entrada);
-            }
+            listaEntradas.addAll(entradaDAO.buscarEntradas(texto));
         }
     }
     public void mostrarTodas() {
@@ -78,4 +80,64 @@ public class EntradaController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    public void editarEntrada() {
+
+        Entrada entrada = tablaEntradas.getSelectionModel().getSelectedItem();
+
+        if (entrada == null) {
+            mostrarMensaje("Selecciona una entrada para editar.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/cl/duoc/cineticket/agregar-entrada.fxml")
+            );
+
+            Stage stage = new Stage();
+            stage.setTitle("Editar entrada");
+            stage.setScene(new Scene(loader.load()));
+
+            AgregarEntradaController controller = loader.getController();
+            controller.cargarDatos(entrada);
+
+            stage.showAndWait();
+
+            cargarEntradas();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    public void mostrarMensaje(String mensaje) {
+        javafx.scene.control.Alert alerta =
+                new javafx.scene.control.Alert(
+                        javafx.scene.control.Alert.AlertType.INFORMATION
+                );
+        alerta.setTitle("CineTicket");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
+    }
+    @FXML
+    public void eliminarEntrada() {
+        Entrada entrada = tablaEntradas.getSelectionModel().getSelectedItem();
+        if (entrada == null) {
+            mostrarMensaje("Selecciona una entrada para eliminar.");
+            return;
+        }
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Eliminar entrada");
+        alerta.setHeaderText(null);
+        alerta.setContentText("¿Estás seguro de eliminar la entrada "
+                + entrada.getCodigo() + "?");
+        if (alerta.showAndWait().get() == ButtonType.OK) {
+            entradaDAO.eliminarEntrada(entrada.getCodigo());
+            cargarEntradas();
+            mostrarMensaje("Entrada eliminada correctamente.");
+        }
+    }
+
 }

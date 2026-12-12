@@ -8,7 +8,8 @@
       fx:controller="cl.duoc.cineticket.controller.AgregarEntradaController"
       prefWidth="650" prefHeight="750">
 
-    <Label text="REGISTRAR ENTRADA"
+    <Label fx:id="lblTitulo"
+           text="REGISTRAR ENTRADA"
            style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
 
     <TextField fx:id="txtCodigo" promptText="Código (NOR-001, 3D-001, VIP-001)"/>
@@ -33,7 +34,9 @@
     <TextField fx:id="txtBeneficio" promptText="Beneficio incluido (VIP)"/>
 
     <HBox spacing="15" alignment="CENTER">
-        <Button text="Guardar" onAction="#guardarEntrada"/>
+        <Button fx:id="btnGuardar"
+                text="Guardar"
+                onAction="#guardarEntrada"/>
         <Button text="Cancelar" onAction="#cancelar"/>
     </HBox>
 

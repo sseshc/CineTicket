@@ -36,8 +36,7 @@
 
     <HBox spacing="15" alignment="CENTER">
         <Button text="Registrar entrada" onAction="#abrirFormulario"/>
-        <Button text="Editar entrada"/>
-        <Button text="Eliminar entrada"/>
+        <Button text="Editar" onAction="#editarEntrada"/>
+        <Button text="Eliminar" onAction="#eliminarEntrada"/>
     </HBox>
-
 </VBox>

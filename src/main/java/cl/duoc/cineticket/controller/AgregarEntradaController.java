@@ -1,5 +1,4 @@
 package cl.duoc.cineticket.controller;
-
 import cl.duoc.cineticket.dao.EntradaDAO;
 import cl.duoc.cineticket.dao.ClienteDAO;
 import cl.duoc.cineticket.model.*;
@@ -8,6 +7,8 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import java.time.LocalDate;
 public class AgregarEntradaController {
+    @FXML private Label lblTitulo;
+    @FXML private Button btnGuardar;
     @FXML private TextField txtCodigo;
     @FXML private ComboBox<String> cmbTipo;
     @FXML private TextField txtPelicula;
@@ -25,6 +26,8 @@ public class AgregarEntradaController {
     @FXML private TextField txtBeneficio;
     private final EntradaDAO entradaDAO = new EntradaDAO();
     private final ClienteDAO clienteDAO = new ClienteDAO();
+    private Entrada entradaEditando = null;
+
     @FXML
     public void initialize() {
         cmbTipo.getItems().addAll("NORMAL", "3D", "VIP");
@@ -46,6 +49,37 @@ public class AgregarEntradaController {
         txtBeneficio.setVisible("VIP".equals(tipo));
         txtBeneficio.setManaged("VIP".equals(tipo));
     }
+
+    public void cargarDatos(Entrada entrada) {
+        entradaEditando = entrada;
+        lblTitulo.setText("EDITAR ENTRADA");
+        btnGuardar.setText("Actualizar");
+        txtCodigo.setText(entrada.getCodigo());
+        txtCodigo.setDisable(true);
+        cmbTipo.setValue(entrada.getTipo());
+        cmbTipo.setDisable(true);
+        txtPelicula.setText(entrada.getPelicula());
+        dpFecha.setValue(entrada.getFecha());
+        txtHorario.setText(entrada.getHorario());
+        txtAsiento.setText(entrada.getNumeroAsiento());
+        txtRut.setText(entrada.getCliente().getRut());
+        txtNombre.setText(entrada.getCliente().getNombre());
+        txtCorreo.setText(entrada.getCliente().getCorreo());
+        cambiarTipo();
+        if (entrada.getTipo().equals("NORMAL")) {
+            txtSector.setText(entrada.getSector());
+            txtFila.setText(entrada.getFila());
+
+        } else if (entrada.getTipo().equals("3D")) {
+            txtProyeccion.setText(entrada.getTipoProyeccion());
+            chkLentes.setSelected(entrada.isLentesIncluidos());
+
+        } else if (entrada.getTipo().equals("VIP")) {
+            txtCategoria.setText(entrada.getCategoriaAsiento());
+            txtBeneficio.setText(entrada.getBeneficioIncluido());
+        }
+    }
+
     @FXML
     public void guardarEntrada() {
         try {
@@ -69,31 +103,44 @@ public class AgregarEntradaController {
             if (cliente == null) {
                 cliente = new Cliente(rut, nombre, correo);
                 clienteDAO.registrarCliente(cliente);
+            } else {
+                cliente = new Cliente(rut, nombre, correo);
+                clienteDAO.actualizarCliente(cliente);
+            }
+            String estado = "DISPONIBLE";
+            if (entradaEditando != null) {
+                estado = entradaEditando.getEstado();
             }
             Entrada entrada;
             if (tipo.equals("NORMAL")) {
                 entrada = new EntradaNormal(
                         codigo, pelicula, fecha, horario, asiento,
-                        "DISPONIBLE", 6500,
+                        estado, 6500,
                         txtSector.getText(), txtFila.getText(), cliente
                 );
             } else if (tipo.equals("3D")) {
                 entrada = new Entrada3D(
                         codigo, pelicula, fecha, horario, asiento,
-                        "DISPONIBLE", 7500,
+                        estado, 7500,
                         txtProyeccion.getText(),
                         chkLentes.isSelected(), cliente
                 );
             } else {
                 entrada = new EntradaVIP(
                         codigo, pelicula, fecha, horario, asiento,
-                        "DISPONIBLE", 10000,
+                        estado, 10000,
                         txtCategoria.getText(),
                         txtBeneficio.getText(), cliente
                 );
             }
-            entradaDAO.registrarEntrada(entrada);
-            mostrarMensaje("Entrada registrada correctamente.");
+
+            if (entradaEditando == null) {
+                entradaDAO.registrarEntrada(entrada);
+                mostrarMensaje("Entrada registrada correctamente.");
+            } else {
+                entradaDAO.actualizarEntrada(entrada);
+                mostrarMensaje("Entrada actualizada correctamente.");
+            }
             Stage ventana = (Stage) txtCodigo.getScene().getWindow();
             ventana.close();
         } catch (IllegalArgumentException e) {

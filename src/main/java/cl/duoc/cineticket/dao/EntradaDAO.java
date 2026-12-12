@@ -140,5 +140,30 @@ public class EntradaDAO {
             System.err.println("Error al actualizar entrada: " + e.getMessage());
         }
     }
+    public List<Entrada> buscarEntradas(String texto) {
+        List<Entrada> entradas = new ArrayList<>();
+        String sql = "SELECT e.codigo FROM entradas e " +
+                "INNER JOIN clientes c ON e.cliente_rut = c.rut " +
+                "WHERE e.codigo LIKE ? OR c.nombre LIKE ? " +
+                "OR c.rut LIKE ? OR c.correo LIKE ?";
+        try (Connection conn = ConexionDAO.conectar();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, "%" + texto + "%");
+            stmt.setString(2, "%" + texto + "%");
+            stmt.setString(3, "%" + texto + "%");
+            stmt.setString(4, "%" + texto + "%");
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                Entrada entrada = buscarEntrada(rs.getString("codigo"));
+                if (entrada != null) {
+                    entradas.add(entrada);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al buscar entradas: " + e.getMessage());
+        }
+        return entradas;
+    }
+    
 
 }
