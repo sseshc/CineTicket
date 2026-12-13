@@ -1,7 +1,7 @@
 # CineTicket
 Sistema de gestión de entradas de cine
 
-En el xampp; crear tablas---------->
+En el xampp; Crear CineTicket y después crear dos bases de datos distintas---------->
 
 CREATE TABLE clientes (
     rut VARCHAR(15) PRIMARY KEY,
