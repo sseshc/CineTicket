@@ -1,5 +1,4 @@
 package cl.duoc.cineticket.dao;
-
 import cl.duoc.cineticket.model.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -29,7 +28,7 @@ public class EntradaDAO {
             stmt.setString(15, entrada.getBeneficioIncluido());
             stmt.executeUpdate();
         } catch (SQLException e) {
-            System.err.println("Error al registrar entrada: " + e.getMessage());
+            throw new RuntimeException("Error al registrar entrada: " + e.getMessage());
         }
     }
     public Entrada buscarEntrada(String codigo) {
@@ -86,7 +85,7 @@ public class EntradaDAO {
                 return entrada;
             }
         } catch (SQLException e) {
-            System.err.println("Error al buscar entrada: " + e.getMessage());
+            throw new RuntimeException("Error al buscar entrada: " + e.getMessage());
         }
         return null;
     }
@@ -103,7 +102,7 @@ public class EntradaDAO {
                 }
             }
         } catch (SQLException e) {
-            System.err.println("Error al listar entradas: " + e.getMessage());
+            throw new RuntimeException("Error al listar entradas: " + e.getMessage());
         }
         return entradas;
     }
@@ -114,7 +113,7 @@ public class EntradaDAO {
             stmt.setString(1, codigo);
             stmt.executeUpdate();
         } catch (SQLException e) {
-            System.err.println("Error al eliminar entrada: " + e.getMessage());
+            throw new RuntimeException("Error al eliminar entrada: " + e.getMessage());
         }
     }
     public void actualizarEntrada(Entrada entrada) {
@@ -137,7 +136,7 @@ public class EntradaDAO {
             stmt.setString(14, entrada.getCodigo());
             stmt.executeUpdate();
         } catch (SQLException e) {
-            System.err.println("Error al actualizar entrada: " + e.getMessage());
+            throw new RuntimeException("Error al actualizar entrada: " + e.getMessage());
         }
     }
     public List<Entrada> buscarEntradas(String texto) {
@@ -160,10 +159,8 @@ public class EntradaDAO {
                 }
             }
         } catch (SQLException e) {
-            System.err.println("Error al buscar entradas: " + e.getMessage());
+            throw new RuntimeException("Error al buscar entradas: " + e.getMessage());
         }
         return entradas;
     }
-    
-
 }

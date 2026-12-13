@@ -1,5 +1,4 @@
 package cl.duoc.cineticket.dao;
-
 import cl.duoc.cineticket.model.Cliente;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,7 +16,7 @@ public class ClienteDAO {
             stmt.setString(3, cliente.getCorreo());
             stmt.executeUpdate();
         } catch (SQLException e) {
-            System.err.println("Error al registrar cliente: " + e.getMessage());
+            throw new RuntimeException("Error al registrar cliente: " + e.getMessage());
         }
     }
     public Cliente buscarCliente(String rut) {
@@ -35,7 +34,7 @@ public class ClienteDAO {
                 return cliente;
             }
         } catch (SQLException e) {
-            System.err.println("Error al buscar cliente: " + e.getMessage());
+            throw new RuntimeException("Error al buscar cliente: " + e.getMessage());
         }
         return null;
     }
@@ -48,7 +47,7 @@ public class ClienteDAO {
             stmt.setString(3, cliente.getRut());
             stmt.executeUpdate();
         } catch (SQLException e) {
-            System.err.println("Error al actualizar cliente: " + e.getMessage());
+            throw new RuntimeException("Error al actualizar cliente: " + e.getMessage());
         }
     }
     public List<Cliente> listarClientes() {
@@ -66,9 +65,8 @@ public class ClienteDAO {
                 clientes.add(cliente);
             }
         } catch (SQLException e) {
-            System.err.println("Error al listar clientes: " + e.getMessage());
+            throw new RuntimeException("Error al listar clientes: " + e.getMessage());
         }
         return clientes;
     }
-
 }

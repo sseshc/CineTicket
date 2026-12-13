@@ -49,7 +49,6 @@ public class AgregarEntradaController {
         txtBeneficio.setVisible("VIP".equals(tipo));
         txtBeneficio.setManaged("VIP".equals(tipo));
     }
-
     public void cargarDatos(Entrada entrada) {
         entradaEditando = entrada;
         lblTitulo.setText("EDITAR ENTRADA");
@@ -97,6 +96,10 @@ public class AgregarEntradaController {
                     || asiento.isEmpty() || rut.isEmpty()
                     || nombre.isEmpty() || correo.isEmpty()) {
                 mostrarMensaje("Completa todos los campos obligatorios.");
+                return;
+            }
+            if (entradaEditando == null && entradaDAO.buscarEntrada(codigo) != null) {
+                mostrarMensaje("Ya existe una entrada con ese código.");
                 return;
             }
             Cliente cliente = clienteDAO.buscarCliente(rut);

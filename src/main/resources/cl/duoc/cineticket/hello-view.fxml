@@ -1,28 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
 <VBox spacing="15" alignment="CENTER"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="cl.duoc.cineticket.controller.EntradaController"
+      stylesheets="@css/styles.css"
       prefWidth="900" prefHeight="600">
-
     <Label text="CINETICKET"
            style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
-
     <Label text="Sistema de administración de entradas de cine"
            style="-fx-font-size: 15px;"/>
-
     <HBox spacing="10" alignment="CENTER">
         <TextField fx:id="txtBuscar"
                    promptText="Buscar por código o cliente"
                    prefWidth="300"/>
-
         <Button text="Buscar" onAction="#buscarEntrada"/>
         <Button text="Mostrar todas" onAction="#mostrarTodas"/>
     </HBox>
-
     <TableView fx:id="tablaEntradas" prefWidth="850" prefHeight="350">
         <columns>
             <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
@@ -33,10 +27,10 @@
             <TableColumn fx:id="colPrecio" text="Precio" prefWidth="110"/>
         </columns>
     </TableView>
-
     <HBox spacing="15" alignment="CENTER">
         <Button text="Registrar entrada" onAction="#abrirFormulario"/>
         <Button text="Editar" onAction="#editarEntrada"/>
         <Button text="Eliminar" onAction="#eliminarEntrada"/>
+        <Button text="Avanzar estado" onAction="#avanzarEstado"/>
     </HBox>
 </VBox>

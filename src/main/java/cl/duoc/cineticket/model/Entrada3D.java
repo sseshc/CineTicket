@@ -1,7 +1,6 @@
 package cl.duoc.cineticket.model;
-
 import java.time.LocalDate;
-public class Entrada3D extends Entrada implements Calculador {
+public class Entrada3D extends Entrada {
     private String tipoProyeccion;
     private boolean lentesIncluidos;
     public Entrada3D(String codigo, String pelicula, LocalDate fecha, String horario, String numeroAsiento, String estado, double precio, String tipoProyeccion, boolean lentesIncluidos, Cliente cliente) {
@@ -13,7 +12,6 @@ public class Entrada3D extends Entrada implements Calculador {
     public String getTipoProyeccion() {
         return tipoProyeccion;
     }
-
     public void setTipoProyeccion(String tipoProyeccion) {
         if (tipoProyeccion == null || tipoProyeccion.trim().isEmpty()) {
             throw new IllegalArgumentException("El tipo de proyección no puede estar vacío.");
@@ -24,7 +22,6 @@ public class Entrada3D extends Entrada implements Calculador {
     public boolean isLentesIncluidos() {
         return lentesIncluidos;
     }
-
     public void setLentesIncluidos(boolean lentesIncluidos) {
         this.lentesIncluidos = lentesIncluidos;
     }
